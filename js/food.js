@@ -132,7 +132,7 @@ export function scanView(el) {
   el.innerHTML = `<h1>AI food scanner</h1>
     <div class="two"><label class="btn">Take photo<input type="file" accept="image/*" capture="environment" data-change="photo" hidden></label>
     <label class="btn alt">From gallery<input type="file" accept="image/*" data-change="photo" hidden></label></div>
-    <p class="muted">Your photo is sent to the AI service for analysis and is not stored by NutriFit.</p>
+    <p class="muted">Photos go to Google's free AI, which may keep and review them. Photograph only food, with no faces or documents. NutriFit does not store the photo.</p>
     ${scan ? `<img class="shot" src="${scan.image}" alt="Your meal">${scan.busy ? '<p class="pulse">Analysing your meal…</p>' : scan.error ? `<p>${esc(scan.error)}</p>` : review()}` : ''}`;
   bind(el, {
     photo: async (_, t) => {

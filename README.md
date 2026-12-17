@@ -29,15 +29,16 @@ Reminders appear while the app is open. Reminders with the app closed need push 
 - **Food values are approximate estimates.** They are not IFCT or laboratory data. Some nutrients are unavailable.
 - **Photo scans are estimates.** Check the food and quantity before saving.
 - **Not medical advice.** Ask a doctor or registered dietitian about health conditions or diets.
-- For ages 13 and over.
+- For ages 18 and over.
 
 ## Your data
 - Your Google name and email are used to create your account.
 - Profile details and your food, water and skin care entries are stored in a Supabase database. Other users cannot
   see them. The person who runs this app has administrator access to the database.
-- When you use the scanner, your photo is sent to Anthropic's AI service. NutriFit does not store the photo.
-- When you use the assistant, your questions, that day's food diary, and your age, diet, allergies,
-  restrictions and preferences are sent to the same service.
+- AI features use Google's free Gemini API. Scanning sends your photo. The assistant sends your question, that day's
+  food diary and your dietary preference. On the free service **Google may use this to improve its products and human
+  reviewers may read it**, so do not include faces, names, health conditions or other personal details.
+  NutriFit does not store photos.
 - To have your account and data deleted, contact the person who runs this app.
 
 ## Run your own copy
@@ -46,7 +47,7 @@ Plain HTML, CSS and JavaScript with no build step, plus Supabase.
 1. Create a Supabase project. Run `supabase/schema.sql`, then `supabase/seed.sql`.
 2. Enable the Google provider in Supabase Authentication and add your site URL.
 3. Deploy `supabase/functions/ai/index.ts` as an Edge Function named `ai`, with JWT verification off
-   (the function checks the signed-in user itself). Set the secrets `ANTHROPIC_API_KEY`, `ALLOWED_ORIGIN`
+   (the function checks the signed-in user itself). Set the secrets `GEMINI_API_KEY` (free key from Google AI Studio, with billing off), `ALLOWED_ORIGIN`
    and `AI_DAILY_LIMIT`.
 4. Put your project URL and publishable key in `config.js`.
 5. Publish with GitHub Pages.

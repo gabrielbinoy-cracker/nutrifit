@@ -2,7 +2,7 @@
 create table public.profiles (
   id uuid primary key references auth.users on delete cascade,
   full_name text not null check (length(full_name) between 1 and 80),
-  age int check (age between 13 and 120),
+  age int check (age between 18 and 120),
   height_cm numeric check (height_cm between 80 and 250),
   weight_kg numeric check (weight_kg between 20 and 350),
   activity_level text, dietary_preference text, allergies text, restrictions text, preferences text,

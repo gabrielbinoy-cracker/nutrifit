@@ -58,7 +58,7 @@ export async function nutritionView(el) {
   <section class="card"><h2>Nutrition assistant</h2><div class="chat">${chat.map(m => `<p class="${m.role}">${esc(m.content)}</p>`).join('')}</div>
     <div class="chips">${quick.map(q => `<button class="chip" data-act="ask">${q}</button>`).join('')}</div>
     <form class="stack" data-form="send"><input name="q" placeholder="Ask about your food" required maxlength="500" aria-label="Question"><button>Ask</button></form>
-    <small>General information, not medical advice.</small></section>
+    <small>Uses Google's free AI. Google may keep and review what you send, so do not type names, health conditions or other personal details. Not medical advice.</small></section>
   <section class="card"><h2>Foods by nutrient</h2><p class="muted">Up to 15 options per serving. Not filtered for allergies, so check ingredients.</p>
     <details class="row"><summary>Protein sources</summary>${rich('protein')}</details><details class="row"><summary>Fiber sources</summary>${rich('fiber')}</details></section>`;
   const ask = async q => {
@@ -169,7 +169,7 @@ export function profileView(el, onboarding = false) {
   const input = (name, label, attrs = '') => `<label>${label}<input name="${name}" value="${esc(p[name])}" ${attrs}></label>`;
   const select = (name, label, opts) => `<label>${label}<select name="${name}">${opts.map(o => `<option ${p[name] === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
   el.innerHTML = `<h1>${onboarding ? 'Set up your profile' : 'Profile'}</h1><form class="card stack" data-form="save">
-    ${input('full_name','Full name','required maxlength="80"')}<div class="two">${input('age','Age','type="number" min="13" max="120" required')}${input('height_cm','Height (cm)','type="number" min="80" max="250" step="any" required')}</div>
+    ${input('full_name','Full name','required maxlength="80"')}<div class="two">${input('age','Age','type="number" min="18" max="120" required')}${input('height_cm','Height (cm)','type="number" min="80" max="250" step="any" required')}</div>
     ${input('weight_kg','Weight (kg)','type="number" min="20" max="350" step="any" required')}${select('activity_level','Activity level',ACTIVITY)}${select('dietary_preference','Dietary preference',DIETS)}
     ${input('allergies','Food allergies','placeholder="e.g. peanuts, prawns" maxlength="300"')}${input('restrictions','Food restrictions','placeholder="e.g. no beef" maxlength="300"')}${input('preferences','Nutrition preferences','placeholder="e.g. Kerala meals" maxlength="300"')}
     <button>${onboarding ? 'Start using NutriFit' : 'Save changes'}</button></form>

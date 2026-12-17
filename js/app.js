@@ -33,7 +33,7 @@ function authView(message = '') {
   const el = document.createElement('main'); el.className = 'auth enter';
   el.innerHTML = `<img class="logo" src="icons/logo.png" alt="NutriFit">${message ? `<p class="note">${esc(message)}</p>` : ''}
   <button class="google" data-act="google">Continue with Google</button>
-  <small>NutriFit saves your profile, food, water and skin care entries to your account. Ages 13 and over.</small>`;
+  <small>NutriFit saves your profile, food, water and skin care entries to your account. Ages 18 and over.</small>`;
   bind(el, { google: () => auth.google() });
   app.replaceChildren(el);
 }
